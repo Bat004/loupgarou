@@ -1,0 +1,703 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles — Loup-Garou
+   ========================================================================== */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --bg:          #0d0d1a;
+  --bg-card:     #161625;
+  --bg-hover:    #1e1e35;
+  --border:      rgba(255, 255, 255, .08);
+  --gold:        #c9a84c;
+  --gold-light:  #e6c97d;
+  --red:         #c0392b;
+  --red-light:   #e74c3c;
+  --green:       #2ecc71;
+  --purple:      #9b59b6;
+  --blue:        #3498db;
+  --text:        #e8e0d5;
+  --text-dim:    #9b9184;
+  --shadow:      0 4px 24px rgba(0, 0, 0, .5);
+  --radius:      12px;
+}
+
+/* ── Reset / base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Lato', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(139, 69, 19, .08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(75, 0, 130, .06) 0%, transparent 50%);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cinzel', serif;
+  margin: 0 0 .5rem;
+  color: var(--gold);
+}
+h1 { font-size: 3rem; text-shadow: 0 0 30px rgba(201, 168, 76, .4); letter-spacing: .1em; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.1rem; }
+
+/* ── Screens ───────────────────────────────────────────────── */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1rem;
+  animation: fadeIn .3s ease;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#screen-game {
+  max-width: 960px;
+  height: 100vh;
+  max-height: 100vh;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card ──────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: 100%;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+/* ── Inputs ────────────────────────────────────────────────── */
+.input {
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .75rem 1rem;
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s;
+}
+.input:focus    { border-color: var(--gold); }
+.input::placeholder { color: var(--text-dim); }
+
+.code-input {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  width: 120px;
+}
+
+.join-row {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.join-row .input { flex: 1; }
+
+/* ── Separator ─────────────────────────────────────────────── */
+.separator {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--text-dim);
+  font-size: .85rem;
+}
+.separator::before,
+.separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: .75rem 1.5rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8b4513, #c9a84c);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(201, 168, 76, .3);
+}
+.btn-primary:hover  { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: rgba(255, 255, 255, .07);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, .12); }
+
+.btn-target {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 100%;
+  text-align: left;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+}
+.btn-target:hover         { border-color: var(--gold); color: var(--gold); }
+.btn-target.disabled      { pointer-events: none; opacity: .45; }
+.btn-target.btn-poison:hover { border-color: var(--red); color: var(--red); }
+
+/* ── Error messages ────────────────────────────────────────── */
+.error-msg {
+  color: var(--red-light);
+  font-size: .875rem;
+  min-height: 1.2em;
+  margin: .25rem 0 0;
+  text-align: center;
+}
+
+.error-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--red);
+  color: #fff;
+  padding: .75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  animation: slideUp .2s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Lobby ─────────────────────────────────────────────────── */
+.subtitle  { color: var(--text-dim); margin: .25rem 0 1rem; text-align: center; }
+.highlight { color: var(--gold); font-family: 'Cinzel', serif; letter-spacing: .15em; }
+
+.player-list { list-style: none; margin: 0; padding: 0; width: 100%; }
+
+.lobby-list {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .5rem;
+  width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.lobby-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  transition: background .15s;
+}
+.lobby-player:hover { background: rgba(255, 255, 255, .04); }
+
+.crown      { color: var(--gold); font-size: 1.1rem; }
+.status-msg { color: var(--text-dim); font-size: .9rem; text-align: center; margin: .75rem 0; }
+
+/* ── Role card ─────────────────────────────────────────────── */
+#screen-role { gap: 1.5rem; }
+
+.role-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: border-color .3s, box-shadow .3s;
+}
+.role-card[data-role="werewolf"] { border-color: rgba(192, 57, 43, .6);  box-shadow: 0 0 30px rgba(192, 57, 43, .2); }
+.role-card[data-role="seer"]     { border-color: rgba(142, 68, 173, .6); box-shadow: 0 0 30px rgba(142, 68, 173, .2); }
+.role-card[data-role="witch"]    { border-color: rgba(46, 204, 113, .5); box-shadow: 0 0 30px rgba(46, 204, 113, .15); }
+.role-card[data-role="villager"] { border-color: rgba(52, 152, 219, .5); box-shadow: 0 0 30px rgba(52, 152, 219, .15); }
+
+.role-icon  { font-size: 4rem; margin-bottom: .5rem; }
+.role-name  { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--gold); margin-bottom: .75rem; }
+.role-desc  { color: var(--text-dim); line-height: 1.6; margin-bottom: 1rem; }
+.role-allies {
+  margin-top: .75rem;
+  padding: .6rem 1rem;
+  background: rgba(192, 57, 43, .15);
+  border: 1px solid rgba(192, 57, 43, .35);
+  border-radius: 8px;
+  color: var(--red-light);
+  font-weight: 700;
+}
+
+/* ── Game layout ───────────────────────────────────────────── */
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1.5rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.phase-label { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); }
+.night-label { color: var(--text-dim); font-size: .9rem; }
+
+.game-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.players-panel {
+  width: 210px;
+  min-width: 160px;
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+.players-panel h3 {
+  font-size: .8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: .75rem;
+}
+
+.player-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding: .4rem .5rem;
+  border-radius: 6px;
+  font-size: .875rem;
+  margin-bottom: .2rem;
+}
+.player-item.me        { background: rgba(201, 168, 76, .1); }
+.player-item.dead      { opacity: .4; }
+.player-item.dead .p-name { text-decoration: line-through; }
+.dead-mark             { color: var(--text-dim); font-size: .75rem; }
+.player-item em        { color: var(--text-dim); font-style: normal; font-size: .8rem; }
+
+.action-panel {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.log-container {
+  height: 150px;
+  border-top: 1px solid var(--border);
+  padding: .6rem 1.5rem;
+  background: var(--bg-card);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.log-container h4 {
+  font-size: .75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: .4rem;
+}
+#game-log        { list-style: none; margin: 0; padding: 0; }
+#game-log li     { font-size: .82rem; color: var(--text-dim); padding: .12rem 0; border-bottom: 1px solid rgba(255, 255, 255, .04); }
+
+/* ── Role tags ─────────────────────────────────────────────── */
+.role-tag {
+  font-size: .72rem;
+  font-weight: 700;
+  padding: .12rem .45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.role-tag.role-werewolf { background: rgba(192, 57, 43, .25);  color: var(--red-light); }
+.role-tag.role-seer     { background: rgba(155, 89, 182, .25); color: var(--purple); }
+.role-tag.role-witch    { background: rgba(46, 204, 113, .25); color: var(--green); }
+.role-tag.role-villager { background: rgba(52, 152, 219, .25); color: var(--blue); }
+
+/* ── Action panel content ──────────────────────────────────── */
+.phase-msg   { font-size: 1.05rem; margin-bottom: 1rem; line-height: 1.5; }
+.sleep       { color: var(--text-dim); font-style: italic; text-align: center; margin-top: 3rem; }
+.voted-msg,
+.waiting-msg { color: var(--text-dim); font-style: italic; margin-top: .5rem; }
+.dead-msg    { color: var(--red-light); font-style: italic; }
+.vote-count  { color: var(--text-dim); font-size: .9rem; margin-bottom: .75rem; }
+.used        { color: var(--text-dim); font-style: italic; font-size: .9rem; }
+
+.target-list { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+.target-item.targeted .btn-target { border-color: var(--red); color: var(--red); }
+
+/* ── Seer result ───────────────────────────────────────────── */
+.seer-result {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  text-align: center;
+}
+.seer-result.wolf     { background: rgba(192, 57, 43, .2);  color: var(--red-light); border: 1px solid rgba(192, 57, 43, .4); }
+.seer-result.innocent { background: rgba(46, 204, 113, .2); color: var(--green);     border: 1px solid rgba(46, 204, 113, .4); }
+
+/* ── Night deaths ──────────────────────────────────────────── */
+.death-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.death-item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  border-left: 3px solid var(--red);
+  margin-bottom: .4rem;
+  background: rgba(192, 57, 43, .08);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ── Day result card ───────────────────────────────────────── */
+.result-card { text-align: center; padding: 1.5rem 1rem; }
+.result-msg  { font-size: 1.1rem; color: var(--gold); margin-bottom: .5rem; }
+.eliminated  { font-size: 1.3rem; margin-bottom: .4rem; }
+.role-reveal { color: var(--text-dim); }
+
+/* ── Witch panel ───────────────────────────────────────────── */
+.witch-panel  { display: flex; flex-direction: column; gap: 1.25rem; }
+.witch-option {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+/* ── Game over ─────────────────────────────────────────────── */
+.game-over-panel { text-align: center; padding: 1.5rem 1rem; }
+.winner-icon     { font-size: 4rem; margin-bottom: .75rem; }
+.winner-title    { font-size: 2rem; margin-bottom: .4rem; }
+.winner-sub      { color: var(--text-dim); margin-bottom: 1.5rem; }
+.village-win .winner-title { color: var(--blue); }
+.wolf-win    .winner-title { color: var(--red-light); }
+
+.roles-reveal {
+  list-style: none;
+  margin: .75rem 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  justify-content: center;
+}
+.roles-reveal li {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .4rem .75rem;
+}
+.roles-reveal li.dead { opacity: .55; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  h1 { font-size: 2.2rem; }
+
+  .players-panel { width: 120px; min-width: 120px; font-size: .8rem; padding: .6rem; }
+  .players-panel h3 { font-size: .7rem; }
+
+  .action-panel { padding: 1rem .75rem; }
+
+  .game-header { padding: .6rem 1rem; }
+  .phase-label { font-size: .85rem; }
+}
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+

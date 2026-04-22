@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loup-Garou</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Accueil ─────────────────────────────────────────── -->
+  <div id="screen-home" class="screen active">
+    <h1>Loup-Garou</h1>
+    <div class="card">
+      <input type="text" id="player-name" class="input" placeholder="Votre prénom" maxlength="20" autocomplete="off">
+      <button id="btn-create" class="btn btn-primary">Créer une partie</button>
+      <div class="separator"><span>ou rejoindre</span></div>
+      <div class="join-row">
+        <input type="text" id="room-code" class="input code-input" placeholder="CODE" maxlength="4" autocomplete="off">
+        <button id="btn-join" class="btn btn-secondary">Rejoindre</button>
+      </div>
+    </div>
+    <p id="home-error" class="error-msg"></p>
+  </div>
+
+  <!-- ── Salon d'attente ─────────────────────────────────── -->
+  <div id="screen-lobby" class="screen">
+    <h2>Salle <span id="lobby-code" class="highlight"></span></h2>
+    <p class="subtitle">Partagez ce code avec vos amis</p>
+    <ul id="lobby-players" class="player-list lobby-list"></ul>
+    <p id="lobby-status" class="status-msg"></p>
+    <button id="btn-start" class="btn btn-primary hidden">Commencer la partie</button>
+  </div>
+
+  <!-- ── Révélation du rôle ──────────────────────────────── -->
+  <div id="screen-role" class="screen">
+    <h2>Votre rôle</h2>
+    <div id="role-card" class="role-card">
+      <div id="role-icon" class="role-icon"></div>
+      <div id="role-name" class="role-name"></div>
+      <div id="role-desc" class="role-desc"></div>
+      <div id="role-allies" class="role-allies hidden"></div>
+    </div>
+    <button id="btn-ready" class="btn btn-primary">J'ai compris</button>
+  </div>
+
+  <!-- ── Jeu principal ───────────────────────────────────── -->
+  <div id="screen-game" class="screen">
+    <header class="game-header">
+      <span id="game-phase-label" class="phase-label"></span>
+      <span id="game-night-label" class="night-label"></span>
+    </header>
+    <div class="game-body">
+      <aside class="players-panel">
+        <h3>Joueurs</h3>
+        <ul id="game-players" class="player-list"></ul>
+      </aside>
+      <main id="action-panel" class="action-panel">
+        <div id="action-content"></div>
+      </main>
+    </div>
+    <footer class="log-container">
+      <h4>Journal</h4>
+      <ul id="game-log"></ul>
+    </footer>
+  </div>
+
+  <!-- ── Toast d'erreur ─────────────────────────────────── -->
+  <div id="error-toast" class="error-toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
